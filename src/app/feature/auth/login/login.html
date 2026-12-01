@@ -1,12 +1,11 @@
 <form [formGroup]="form" (ngSubmit)="onSubmit()" novalidate>
       <!--Formulaire email + mot de passe existant-->
       <h1>Connexion</h1>
-  <form>
     <!--On ajoute la condition pour afficher le composant MFA-->
     @if (!mfaRequired()) {
       <div>
         <label for="email">email</label>
-        <input id="email" type="email" formControlName=""email="" autocomplete="email"/>
+        <input id="email" type="email" formControlName="email" autocomplete="email"/>
         @if (form.controls.email.touched && form.controls.email.invalid) {
           <p class="error" role="alert">
             @if (form.controls.email.hasError('required')) {
@@ -38,7 +37,7 @@
         </p>
       }
         <button type="submit" [disabled]="form.invalid || loading()">
-          {{loading() ? 'Connexion...': 'Se cconnecter'}}
+          {{loading() ? 'Connexion...': 'Se connecter'}}
 
         </button>
       }@else {
