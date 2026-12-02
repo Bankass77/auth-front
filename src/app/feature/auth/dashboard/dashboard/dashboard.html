@@ -1,1 +1,64 @@
-<p>dashboard works!</p>
+<div class="dashboard">
+  <header class="dashboard-header">
+    <div class="user-info">
+      <p-avatar [label]="getUserInitial()" [shape]="'circle'" [size]="'large'"></p-avatar>
+      <div>
+        <h2>Bonjour, {{ session()?.email || 'Utilisateur' }}</h2>
+        <div class="user-roles">
+          @for (role of user()?.roles; track role) {
+            <p-tag [value]="role"></p-tag>
+          }
+        </div>
+        <p-badge [value]="session()?.mfaEnabled ? 'MFA activé' : 'MFA désactivé'"
+                 [severity]="session()?.mfaEnabled ? 'success' : 'warning'">
+        </p-badge>
+      </div>
+    </div>
+
+    <button pButton label="Déconnexion" icon="pi pi-sign-out" (click)="logout()"
+            [loading]="loading()" [disabled]="loading()"></button>
+  </header>
+
+  <p-divider></p-divider>
+
+  <section class="dashboard-stats">
+    <p-card header="Votre compte" [style]="{ marginBottom: '1rem' }">
+      <p>Connecté en tant que : <strong>{{ session()?.email }}</strong></p>
+      <div class="user-roles">
+        @for (role of user()?.roles; track role) {
+          <p-tag [value]="role"></p-tag>
+        }
+      </div>
+      <p>Jeton : {{ session()?.tokenType }} {{ session()?.expiresIn }}</p>
+      <p>MFA requis : {{ session()?.mfRequired ? 'Oui' : 'Non' }}</p>
+    </p-card>
+
+    <p-card header="Statistiques" [style]="{ marginBottom: '1rem' }">
+      <div class="stats-grid">
+        <div class="stat-card">
+          <h3>0</h3>
+          <p>Connexions aujourd'hui</p>
+        </div>
+        <div class="stat-card">
+          <h3>0</h3>
+          <p>Actions effectuées</p>
+        </div>
+        <div class="stat-card">
+          <h3>0</h3>
+          <p>Documents actifs</p>
+        </div>
+      </div>
+    </p-card>
+  </section>
+
+  <section class="dashboard-actions">
+    <p-panel header="Actions rapides">
+      <p-button label="Profile" icon="pi pi-user" (click)="navigateTo(['/'])"></p-button>
+      <p-button label="Paramètres" icon="pi pi-cog"></p-button>
+      <p-button label="Aide" icon="pi pi-question" severity="help"></p-button>
+      @if (!session()?.mfaEnabled) {
+        <p-button label="Activer le MFA" icon="pi pi-shield" (click)="navigateTo(['/mfa-setup'])" severity="help"></p-button>
+      }
+    </p-panel>
+  </section>
+</div>

@@ -1,0 +1,71 @@
+<div class="mfa-setup-page">
+  <div class="mfa-setup-container">
+    <div class="mfa-setup-card">
+      <!-- Toast notifications -->
+      <p-toast position="top-right" [baseZIndex]="10000"></p-toast>
+
+      <div class="mfa-setup-header">
+        <div class="mfa-setup-logo">
+          <i class="pi pi-shield"></i>
+        </div>
+        <h1>Activer l'authentification à deux facteurs</h1>
+        <p class="mfa-setup-subtitle">Sécurisez votre compte avec une application d'authentification</p>
+      </div>
+
+      <div class="mfa-setup-content">
+        @if (loading()) {
+          <div class="loading-state">
+            <i class="pi pi-spin pi-spinner" style="font-size: 3rem; color: #667eea;"></i>
+            <p>Génération de votre configuration...</p>
+          </div>
+        } @else if (setupInfo()) {
+          <div class="setup-step">
+            <h3>Étape 1 : Scannez le QR Code</h3>
+            <p>Ouvrez votre application d'authentification (Google Authenticator, Authy, etc.) et scannez le code QR ci-dessous.</p>
+
+            <div class="qr-container">
+              <img [src]="qrCodeImageUrl" alt="QR Code MFA" class="qr-image"/>
+              <div class="qr-secret">
+                <strong>Clé secrète :</strong> {{ setupInfo()?.secret }}
+                <button pButton type="button" icon="pi pi-copy" (click)="copySecret()" class="p-button-sm p-button-text"></button>
+              </div>
+            </div>
+
+            <p-divider></p-divider>
+
+            <h3>Étape 2 : Entrez le code de vérification</h3>
+            <p>Saisissez le code à 6 chiffres généré par votre application.</p>
+
+            <!-- Compteur de temps -->
+            <div class="countdown-container">
+              <span class="countdown-label" [class.countdown-warning]="countdown() <= 10">
+                {{ countdown() }} seconde(s) avant expiration du code
+              </span>
+            </div>
+
+            <form [formGroup]="form" (ngSubmit)="onActivate()" novalidate class="mfa-form">
+              <div class="p-field">
+                <label for="code" class="p-float-label">
+                  <input id="code" type="text" pInputText formControlName="code" autocomplete="one-time-code" maxlength="6"/>
+                  <span class="p-float-label-icon"><i class="pi pi-key"></i></span>
+                </label>
+              </div>
+
+              <div class="mfa-actions">
+                <button type="submit" pButton label="Activer le MFA"
+                        [disabled]="form.invalid || loading() || countdown() <= 0"
+                        [loading]="loading()"
+                        class="activate-btn w-full"></button>
+              </div>
+            </form>
+          </div>
+        }
+      </div>
+
+      <div class="mfa-setup-footer">
+        <p>Vous pouvez activer le MFA plus tard depuis votre profil.</p>
+        <button pButton label="Passer pour l'instant" (click)="goToDashboard()" class="p-button-text p-button-secondary"></button>
+      </div>
+    </div>
+  </div>
+</div>

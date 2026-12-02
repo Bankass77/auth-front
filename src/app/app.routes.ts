@@ -21,6 +21,11 @@ export const routes: Routes = [
 
   { path: 'mfa', loadComponent: () => import('./feature/auth/mfa-verify/mfa-verify/mfa-verify').then((m)=>m.MfaVerify)},
   {
+    path: 'mfa-setup',
+    loadComponent: () => import('./feature/auth/mfa-setup/mfa-setup/mfa-setup').then((m)=>m.MfaSetup),
+    canActivate: [authGuard]
+  },
+  {
     path: 'dashboard', loadComponent: ()=> import('./feature/auth/dashboard/dashboard/dashboard').then((m)=>m.Dashboard)
   },
   {

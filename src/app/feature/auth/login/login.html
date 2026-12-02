@@ -1,46 +1,64 @@
-<form [formGroup]="form" (ngSubmit)="onSubmit()" novalidate>
-      <!--Formulaire email + mot de passe existant-->
-      <h1>Connexion</h1>
-    <!--On ajoute la condition pour afficher le composant MFA-->
-    @if (!mfaRequired()) {
-      <div>
-        <label for="email">email</label>
-        <input id="email" type="email" formControlName="email" autocomplete="email"/>
-        @if (form.controls.email.touched && form.controls.email.invalid) {
-          <p class="error" role="alert">
-            @if (form.controls.email.hasError('required')) {
-              L'email est obligatoire.
-            }@else if (form.controls.email.hasError('email')) {
-              Format d'email invalide.
-            }
-          </p>
+<div class="login-page">
+  <div class="login-container">
+    <div class="login-card">
+      <div class="login-header">
+        <div class="login-logo">
+          <i class="pi pi-lock"></i>
+        </div>
+        <h1>Connexion</h1>
+        <p class="login-subtitle">Connectez-vous à votre compte</p>
+      </div>
+
+      <form [formGroup]="form" (ngSubmit)="onSubmit()" novalidate class="login-form">
+
+        <div class="p-field">
+          <label for="email" class="p-float-label">
+            <input id="email" type="email" pInputText formControlName="email" autocomplete="email"/>
+            <span class="p-float-label-icon"><i class="pi pi-envelope"></i></span>
+          </label>
+          @if (form.controls.email.touched && form.controls.email.invalid) {
+            <p class="p-message p-message-error" role="alert">
+              @if (form.controls.email.hasError('required')) {
+                L'email est obligatoire.
+              } @else if (form.controls.email.hasError('email')) {
+                Format d'email invalide.
+              }
+            </p>
+          }
+        </div>
+
+        <div class="p-field">
+          <label for="password" class="p-float-label">
+            <input id="password" type="password" pPassword formControlName="password" autocomplete="current-password"/>
+            <span class="p-float-label-icon"><i class="pi pi-key"></i></span>
+          </label>
+          @if (form.controls.password.touched && form.controls.password.invalid) {
+            <p class="p-message p-message-error" role="alert">
+              @if (form.controls.password.hasError('required')) {
+                Le mot de passe est obligatoire.
+              } @else if (form.controls.password.hasError('minlength')) {
+                8 caractères minimum pour le mot de passe.
+              }
+            </p>
+          }
+        </div>
+
+        @if (errorMessage()) {
+          <p-message severity="error" [style]="{ marginBottom: '1rem' }">{{ errorMessage() }}</p-message>
         }
-      </div>
-         <br>
-      <div>
-         <label for="password">Mot de passe</label>
-         <input  id="password" type="password" formControlName="password" autocomplete="current-password"/>
-         @if (form.controls.password.touched && form.controls.password.invalid) {
-          <p class="error" role="alert">
-             @if (form.controls.password.hasError('required')) {
-                       Le mot de passe est  obligatoire.
-             }@else if (form.controls.password.hasError('minlength')) {
-              8 caractères minimum pour le mot de passe.
-         }
-          </p>
-         }
-      </div>
 
-      @if (errorMessage()) {
-        <p class="error" role="alert">
-          {{errorMessage()}}
-        </p>
-      }
-        <button type="submit" [disabled]="form.invalid || loading()">
-          {{loading() ? 'Connexion...': 'Se connecter'}}
+        <div class="login-actions">
+          <button type="submit" pButton label="Se connecter"
+                  [disabled]="form.invalid || loading()"
+                  [loading]="loading()"
+                  class="login-btn w-full"></button>
+        </div>
 
-        </button>
-      }@else {
-        <app-mfa-verify></app-mfa-verify>
-      }
-</form>
+      </form>
+
+      <div class="login-footer">
+        <p>Pas encore de compte ? <a routerLink="/signup">Créer un compte</a></p>
+      </div>
+    </div>
+  </div>
+</div>

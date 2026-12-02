@@ -1,0 +1,200 @@
+.mfa-setup-page {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+  padding: 1rem;
+  font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+
+.mfa-setup-container {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.mfa-setup-card {
+  width: 100%;
+  max-width: 500px;
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 16px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+  padding: 2.5rem 2rem;
+  backdrop-filter: blur(10px);
+}
+
+.mfa-setup-header {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.mfa-setup-logo {
+  width: 64px;
+  height: 64px;
+  margin: 0 auto 1rem;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8px 20px rgba(102, 126, 234, 0.4);
+}
+
+.mfa-setup-logo i {
+  font-size: 2rem;
+  color: white;
+}
+
+.mfa-setup-header h1 {
+  margin: 0 0 0.5rem;
+  font-size: 1.75rem;
+  color: #1f2937;
+  font-weight: 700;
+}
+
+.mfa-setup-subtitle {
+  margin: 0;
+  color: #6b7280;
+  font-size: 0.95rem;
+}
+
+.mfa-setup-content {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.setup-step h3 {
+  margin: 0 0 0.75rem;
+  font-size: 1.25rem;
+  color: #1f2937;
+}
+
+.qr-container {
+  text-align: center;
+  margin: 1rem 0;
+}
+
+.qr-image {
+  width: 200px;
+  height: 200px;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  background: white;
+  padding: 1rem;
+}
+
+.qr-secret {
+  margin-top: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  font-family: monospace;
+  font-size: 0.85rem;
+  color: #4b5563;
+  background: #f3f4f6;
+  padding: 0.75rem;
+  border-radius: 8px;
+  word-break: break-all;
+}
+
+.qr-secret strong {
+  color: #1f2937;
+}
+
+.mfa-form .p-field {
+  margin-bottom: 1.25rem;
+}
+
+.mfa-form .p-float-label {
+  width: 100%;
+}
+
+.mfa-actions {
+  margin-top: 1.5rem;
+}
+
+/* Compteur de temps */
+.countdown-container {
+  margin-bottom: 0.5rem;
+  text-align: center;
+}
+
+.countdown-label {
+  display: inline-block;
+  font-size: 0.9rem;
+  font-weight: 600;
+  padding: 0.4rem 0.8rem;
+  border-radius: 6px;
+  background: #f3f4f6;
+  color: #4b5563;
+}
+
+.countdown-warning {
+  background: #fef3c7;
+  color: #92400e;
+  animation: pulse 1s infinite;
+}
+
+@keyframes pulse {
+  0% { opacity: 1; }
+  50% { opacity: 0.6; }
+  100% { opacity: 1; }
+}
+
+.activate-btn {
+  width: 100%;
+  padding: 1rem;
+  font-size: 1rem;
+  font-weight: 600;
+  border-radius: 8px;
+}
+
+.mfa-setup-footer {
+  margin-top: 2rem;
+  text-align: center;
+  color: #6b7280;
+  font-size: 0.9rem;
+  padding-top: 1rem;
+  border-top: 1px solid #e5e7eb;
+}
+
+.mfa-setup-footer button {
+  margin-top: 0.5rem;
+}
+
+.loading-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  padding: 3rem 0;
+  color: #6b7280;
+}
+
+.error-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  padding: 3rem 0;
+  text-align: center;
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+  .mfa-setup-card {
+    padding: 2rem 1.5rem;
+  }
+
+  .mfa-setup-page {
+    padding: 0.5rem;
+  }
+
+  .qr-image {
+    width: 150px;
+    height: 150px;
+  }
+}

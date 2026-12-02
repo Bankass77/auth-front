@@ -1,28 +1,28 @@
-<form  [formGroup]="form" (ngSubmit)="onSubmit()" novalidate>
-  <h1> Vérification en 2 étapes</h1>
-  <p> Entrez le code à 6 chiffres généré par votre application d'authentification.</p>
+<form [formGroup]="form" (ngSubmit)="onSubmit()" novalidate class="mfa-form">
+  <h1>Vérification en 2 étapes</h1>
+  <p>Entrez le code à 6 chiffres généré par votre application d'authentification.</p>
 
-  <div>
-     <label for="code"> Code de Vérification</label>
-     <input  id="code" type="text" formControlName="code" inputmode="numeric" minlength="6" maxlength="6" autocomplete="one-time-code"/>
-     @if (form.controls.code.touched && form.controls.code.invalid) {
-      <p class="error" role="alert">
+  <div class="p-field">
+    <label for="code">Code de vérification</label>
+    <input id="code" type="text" pInputText formControlName="code"
+           inputmode="numeric" minlength="6" maxlength="6" autocomplete="one-time-code"/>
+    @if (form.controls.code.touched && form.controls.code.invalid) {
+      <p class="p-message p-message-error" role="alert">
         @if (form.controls.code.hasError('required')) {
           Le code est obligatoire.
-        }@else if (form.controls.code.hasError('pattern')) {
+        } @else if (form.controls.code.hasError('pattern')) {
           Format invalide (6 chiffres).
         }
-
       </p>
-     }
+    }
   </div>
-@if (errorMessage()) {
-  <p class="error" role="alert">{{errorMessage()}}
 
-  </p>
-}
-<button type="submit" [disabled]="form.invalid || loading()">
-  {{loading()? 'Vérification...': 'vérifier le code'}}
-</button>
+  @if (errorMessage()) {
+    <p-message severity="error">{{ errorMessage() }}</p-message>
+  }
 
+  <button type="submit" pButton label="Vérifier le code"
+          [disabled]="form.invalid || loading()"
+          [loading]="loading()">
+  </button>
 </form>

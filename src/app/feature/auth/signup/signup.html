@@ -1,1 +1,92 @@
-<p>signup works!</p>
+<div class="signup-page">
+  <div class="signup-container">
+    <div class="signup-card">
+      <div class="signup-header">
+        <div class="signup-logo">
+          <i class="pi pi-user-plus"></i>
+        </div>
+        <h1>Créer un compte</h1>
+        <p class="signup-subtitle">Rejoignez-nous dès aujourd'hui</p>
+      </div>
+
+      <form [formGroup]="form" (ngSubmit)="onSubmit()" novalidate class="signup-form">
+
+        <div class="p-field">
+          <label for="username" class="p-float-label">
+            <input id="username" type="text" pInputText formControlName="username" autocomplete="username"/>
+            <span class="p-float-label-icon"><i class="pi pi-user"></i></span>
+          </label>
+          @if (form.controls.username.touched && form.controls.username.invalid) {
+            <p class="p-message p-message-error" role="alert">
+              @if (form.controls.username.hasError('required')) {
+                Le nom d'utilisateur est obligatoire.
+              } @else if (form.controls.username.hasError('minlength')) {
+                3 caractères minimum.
+              }
+            </p>
+          }
+        </div>
+
+        <div class="p-field">
+          <label for="email" class="p-float-label">
+            <input id="email" type="email" pInputText formControlName="email" autocomplete="email"/>
+            <span class="p-float-label-icon"><i class="pi pi-envelope"></i></span>
+          </label>
+          @if (form.controls.email.touched && form.controls.email.invalid) {
+            <p class="p-message p-message-error" role="alert">
+              @if (form.controls.email.hasError('required')) {
+                L'email est obligatoire.
+              } @else if (form.controls.email.hasError('email')) {
+                Format d'email invalide.
+              }
+            </p>
+          }
+        </div>
+
+        <div class="p-field">
+          <label for="password" class="p-float-label">
+            <input id="password" type="password" pPassword formControlName="password" autocomplete="new-password"/>
+            <span class="p-float-label-icon"><i class="pi pi-key"></i></span>
+          </label>
+          @if (form.controls.password.touched && form.controls.password.invalid) {
+            <p class="p-message p-message-error" role="alert">
+              @if (form.controls.password.hasError('required')) {
+                Le mot de passe est obligatoire.
+              } @else if (form.controls.password.hasError('minlength')) {
+                8 caractères minimum.
+              }
+            </p>
+          }
+        </div>
+
+        <div class="p-field">
+          <label for="confirmPassword" class="p-float-label">
+            <input id="confirmPassword" type="password" pPassword formControlName="confirmPassword" autocomplete="new-password"/>
+            <span class="p-float-label-icon"><i class="pi pi-key"></i></span>
+          </label>
+          @if (passwordMismatch) {
+            <p class="p-message p-message-error" role="alert">
+              Les mots de passe ne correspondent pas.
+            </p>
+          }
+        </div>
+
+        @if (errorMessage()) {
+          <p-message severity="error" [style]="{ marginBottom: '1rem' }">{{ errorMessage() }}</p-message>
+        }
+
+        <div class="signup-actions">
+          <button type="submit" pButton label="S'inscrire"
+                  [disabled]="form.invalid || loading()"
+                  [loading]="loading()"
+                  class="signup-btn w-full"></button>
+        </div>
+
+      </form>
+
+      <div class="signup-footer">
+        <p>Déjà un compte ? <a routerLink="/login">Se connecter</a></p>
+      </div>
+    </div>
+  </div>
+</div>

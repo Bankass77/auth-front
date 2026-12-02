@@ -1,15 +1,24 @@
 import { Component, inject, signal } from '@angular/core';
 import { AuthService } from '../../../core/services/authService';
-import { Router } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
-import { MfaVerify } from '../mfa-verify/mfa-verify/mfa-verify';
-import { from } from 'rxjs';
+import { InputTextModule } from 'primeng/inputtext';
+import { PasswordModule } from 'primeng/password';
+import { ButtonModule } from 'primeng/button';
+import { MessageModule } from 'primeng/message';
 
 
 
 @Component({
   selector: 'app-login',
-  imports: [ReactiveFormsModule, MfaVerify],
+  imports: [
+    ReactiveFormsModule,
+    RouterLink,
+    InputTextModule,
+    PasswordModule,
+    ButtonModule,
+    MessageModule,
+  ],
   templateUrl: './login.html',
   styleUrl: './login.css',
 })
@@ -47,7 +56,7 @@ export class Login {
 
         }else{
           // Connexion directe réussie
-           this.router.navigate(['/'])
+           this.router.navigate(['/dashboard'])
         }
 
       },
